@@ -1,0 +1,14 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Payroll System{% endblock %}</title><link rel="stylesheet" href="{% static 'style.css' %}"></head>
+<body>
+<header class="top"><a class="brand" href="/">Umurava Payroll</a><nav>
+<a href="/">Dashboard</a><a href="/employees/">Employees</a><a href="/payslips/">Payslips</a>
+<a href="/payroll/run/">Run payroll</a>
+</nav></header>
+<main class="wrap">
+{% for message in messages %}<div class="flash {{ message.tags }}">{{ message }}</div>{% endfor %}
+{% block content %}{% endblock %}</main>
+<footer>Built by <a href="https://github.com/Manzi-ol">Manzi</a> - Project #65, 100 Projects Roadmap</footer>
+</body></html>

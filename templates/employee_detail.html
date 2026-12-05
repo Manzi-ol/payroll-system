@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head"><div><h1>{{ employee.name }}</h1><p class="muted">{{ employee.position }} - {{ employee.department }}</p></div>
+<a class="btn" href="/employees/">Back to employees</a></div>
+<div class="stats">
+<div class="stat"><span>Base salary</span><strong>{{ employee.base_salary }} RWF</strong></div>
+<div class="stat"><span>Allowances</span><strong>{{ allowance_total }} RWF</strong></div>
+<div class="stat"><span>Deductions</span><strong>{{ deduction_total }} RWF</strong></div>
+</div>
+<div class="card"><div class="head"><h2>Allowances</h2><a class="btn" href="/employees/{{ employee.pk }}/allowances/new/">Add allowance</a></div>
+<table><thead><tr><th>Name</th><th>Amount</th></tr></thead><tbody>
+{% for item in allowances %}<tr><td>{{ item.name }}</td><td>{{ item.amount }} RWF</td></tr>
+{% empty %}<tr><td colspan="2">No allowances.</td></tr>{% endfor %}</tbody></table></div>
+<div class="card"><div class="head"><h2>Deductions</h2><a class="btn" href="/employees/{{ employee.pk }}/deductions/new/">Add deduction</a></div>
+<table><thead><tr><th>Name</th><th>Amount</th></tr></thead><tbody>
+{% for item in deductions %}<tr><td>{{ item.name }}</td><td>{{ item.amount }} RWF</td></tr>
+{% empty %}<tr><td colspan="2">No deductions.</td></tr>{% endfor %}</tbody></table></div>
+<div class="card"><h2>Payslip history</h2><table><thead><tr><th>Month</th><th>Net</th><th>Status</th><th></th></tr></thead><tbody>
+{% for slip in payslips %}<tr><td>{{ slip.month }}</td><td>{{ slip.net }} RWF</td>
+<td>{% if slip.paid %}Paid{% else %}Pending{% endif %}</td><td><a href="/payslips/{{ slip.pk }}/">Open</a></td></tr>
+{% empty %}<tr><td colspan="4">No payslips yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

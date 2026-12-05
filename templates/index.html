@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Payroll dashboard</h1><p class="muted">People and pay for {{ month }}.</p>
+<div class="stats">
+<div class="stat"><span>Employees</span><strong>{{ employees }}</strong></div>
+<div class="stat"><span>Active</span><strong>{{ active }}</strong></div>
+<div class="stat"><span>Payslips</span><strong>{{ payslips }}</strong></div>
+<div class="stat"><span>Net this month</span><strong>{{ month_total }} RWF</strong></div>
+</div>
+<div class="card"><div class="head"><h2>Latest payslips</h2><a class="btn" href="/payroll/run/">Run payroll</a></div>
+<table><thead><tr><th>Employee</th><th>Month</th><th>Net</th><th>Status</th></tr></thead><tbody>
+{% for slip in recent %}<tr><td><a href="/payslips/{{ slip.pk }}/">{{ slip.employee.name }}</a></td>
+<td>{{ slip.month }}</td><td>{{ slip.net }} RWF</td><td>{% if slip.paid %}Paid{% else %}Pending{% endif %}</td></tr>
+{% empty %}<tr><td colspan="4">No payslips yet. Run the payroll.</td></tr>{% endfor %}</tbody></table></div>
+<div class="card"><h2>Quick actions</h2><p><a class="btn" href="/employees/new/">Add employee</a>
+<a class="btn" href="/payroll/run/">Generate payslips</a></p></div>
+{% endblock %}
